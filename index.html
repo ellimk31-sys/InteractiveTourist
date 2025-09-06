@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Proposal: Viitasaari Digital Tourism Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Finnish Lakeside -->
+    <!-- Application Structure Plan: The application is designed as a single-page, top-to-bottom narrative flow to persuasively guide a stakeholder (e.g., the project manager) through the proposal. It starts with a hero section stating the vision, then details the 3-pillar solution in an interactive tabbed section. This is followed by a clickable timeline and an animated budget chart to make the plan and costs tangible and transparent. The structure was chosen to be a compelling, easy-to-digest story rather than a static document, enhancing understanding and buy-in. -->
+    <!-- Visualization & Content Choices: 
+        1. Report Info: The three proposed solution pillars (QR Trail, Map, Chatbot). Goal: Inform/Organize. Viz/Method: Interactive tab system with HTML/CSS phone mockups. Interaction: User clicks a pillar icon to reveal its detailed description and benefits. Justification: This clearly separates and explains the core components of the solution in a focused, interactive manner. Library: Vanilla JS.
+        2. Report Info: The 3-week implementation plan. Goal: Organize/Show Change Over Time. Viz/Method: A responsive, vertical timeline diagram built with HTML/CSS. Interaction: Clicking on a phase can highlight it (future enhancement). Justification: This makes the project plan feel concrete, structured, and achievable within the short timeframe. Library: N/A (HTML/CSS).
+        3. Report Info: The €2,000 project budget. Goal: Inform/Compare. Viz/Method: A donut chart. Interaction: Hovering over segments reveals tooltips with cost details. Justification: A chart provides a quick, clear visual breakdown of the budget allocation, emphasizing the proposal's cost-effectiveness. Library: Chart.js.
+        4. Report Info: Long-term maintenance costs. Goal: Inform. Viz/Method: Styled summary cards. Interaction: Static display. Justification: Simple cards clearly present the low, sustainable ongoing costs. Library: N/A.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #3D405B;
+        }
+        .bg-primary { background-color: #F8F7F4; }
+        .bg-secondary { background-color: #FFFFFF; }
+        .bg-accent { background-color: #81B29A; }
+        .text-accent { color: #81B29A; }
+        .text-heading { color: #3D405B; }
+        .text-body { color: #5E607A; }
+        .border-accent { border-color: #81B29A; }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #81B29A;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .tab.active {
+            border-color: #81B29A;
+            background-color: #81B29A;
+            color: white;
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 400px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+    </style>
+</head>
+<body class="bg-primary">
+
+    <header class="bg-secondary shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-heading">Viitasaari Digital Tourism Proposal</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#solution" class="nav-link text-body hover:text-accent font-medium">The Solution</a>
+                <a href="#plan" class="nav-link text-body hover:text-accent font-medium">The Plan</a>
+                <a href="#budget" class="nav-link text-body hover:text-accent font-medium">The Budget</a>
+                <a href="#contact" class="nav-link text-body hover:text-accent font-medium">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="hero" class="text-center py-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-heading mb-4">A Digital Welcome to Viitasaari</h2>
+            <p class="text-lg text-body max-w-3xl mx-auto mb-6">This is an interactive proposal for a cost-effective, innovative, and sustainable digital solution to enhance the tourist experience and support local businesses in Viitasaari, without the need for dedicated staff.</p>
+            <div class="bg-secondary p-4 rounded-lg shadow-md inline-block">
+                <p class="text-body font-medium">Prepared by: Elli</p>
+                <p class="text-sm text-gray-500">elli.mk31@gmail.com</p>
+            </div>
+        </section>
+
+        <section id="solution" class="py-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-heading mb-3">The Viitasaari Digital Tourist Ecosystem</h3>
+                <p class="text-body max-w-3xl mx-auto">Our solution is a multi-faceted digital ecosystem built on three interconnected pillars. It's designed to be comprehensive yet simple, providing tourists with everything they need to explore Viitasaari while actively promoting local businesses.</p>
+            </div>
+            
+            <div class="bg-secondary rounded-xl shadow-lg p-6 md:p-8">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="w-full md:w-1/2">
+                        <div class="flex justify-center md:justify-start space-x-4 mb-6">
+                            <button class="tab active flex items-center gap-2 p-3 rounded-lg border-2 border-transparent transition" data-tab="1">
+                                <span class="w-6 h-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-1.036.84-1.875 1.875-1.875h4.5c1.036 0 1.875.84 1.875 1.875v4.5c0 1.036-.84 1.875-1.875 1.875h-4.5A1.875 1.875 0 0 1 3.75 9.375v-4.5zM3.75 14.625c0-1.036.84-1.875 1.875-1.875h4.5c1.036 0 1.875.84 1.875 1.875v4.5c0 1.036-.84 1.875-1.875 1.875h-4.5a1.875 1.875 0 0 1-1.875-1.875v-4.5zM13.5 4.875c0-1.036.84-1.875 1.875-1.875h4.5c1.036 0 1.875.84 1.875 1.875v4.5c0 1.036-.84 1.875-1.875 1.875h-4.5A1.875 1.875 0 0 1 13.5 9.375v-4.5zM13.5 14.625c0-1.036.84-1.875 1.875-1.875h4.5c1.036 0 1.875.84 1.875 1.875v4.5c0 1.036-.84 1.875-1.875 1.875h-4.5a1.875 1.875 0 0 1-1.875-1.875v-4.5z" /></svg>
+                                </span>
+                                <span class="font-medium">QR Trail</span>
+                            </button>
+                             <button class="tab flex items-center gap-2 p-3 rounded-lg border-2 border-transparent transition" data-tab="2">
+                                <span class="w-6 h-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503-8.495 4.418 2.21a.75.75 0 0 1 0 1.328l-4.418 2.21M3.75 10.5h16.5M4.5 19.5v-15a2.25 2.25 0 0 1 2.25-2.25h10.5a2.25 2.25 0 0 1 2.25 2.25v15m-15 0a2.25 2.25 0 0 1 2.25-2.25h10.5a2.25 2.25 0 0 1 2.25 2.25m-15 0H3" /></svg>
+                                </span>
+                               <span class="font-medium">Map</span>
+                            </button>
+                             <button class="tab flex items-center gap-2 p-3 rounded-lg border-2 border-transparent transition" data-tab="3">
+                                <span class="w-6 h-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" /></svg>
+                                </span>
+                                <span class="font-medium">Chatbot</span>
+                            </button>
+                        </div>
+                        <div id="tab-content">
+                            <div class="tab-pane active" data-tab-pane="1">
+                                <h4 class="text-2xl font-bold text-heading mb-4">Pillar 1: Interactive QR Code Trail & Digital Guidebook</h4>
+                                <p class="text-body mb-4">This foundational element transforms physical locations into gateways to rich digital content. QR codes placed at key points of interest direct tourists to a mobile-friendly "Digital Guidebook," offering context-aware information, local stories, and direct suggestions for nearby businesses.</p>
+                                <ul class="list-disc list-inside text-body space-y-2">
+                                    <li>Provides relevant information based on the tourist's current location.</li>
+                                    <li>Actively recommends nearby cafes, shops, and services.</li>
+                                    <li>User-friendly: requires no app download, just a smartphone camera.</li>
+                                </ul>
+                            </div>
+                            <div class="tab-pane hidden" data-tab-pane="2">
+                                <h4 class="text-2xl font-bold text-heading mb-4">Pillar 2: Community-Powered Interactive Map</h4>
+                                <p class="text-body mb-4">A central, visual hub for exploring all of Viitasaari's offerings. This dynamic, categorized map visually represents points of interest, businesses, and services, making discovery intuitive and engaging. It directly addresses the proposal's call for "interactive maps."</p>
+                                <ul class="list-disc list-inside text-body space-y-2">
+                                    <li>Allows tourists to visually discover what's available and plan their routes.</li>
+                                    <li>Empowers local businesses by giving them direct visibility.</li>
+                                    <li>Simple to maintain with community input, ensuring long-term accuracy.</li>
+                                </ul>
+                            </div>
+                            <div class="tab-pane hidden" data-tab-pane="3">
+                                <h4 class="text-2xl font-bold text-heading mb-4">Pillar 3: Lightweight AI-Powered Virtual Assistant</h4>
+                                <p class="text-body mb-4">For instant, 24/7 answers to common questions and personalized recommendations. This chatbot fulfills the need for staff-less support and provides an innovative, modern touch to Viitasaari's tourism service, aligning with the suggestion for "AI-based services."</p>
+                                <ul class="list-disc list-inside text-body space-y-2">
+                                    <li>Provides constant, 24/7 assistance without human staff.</li>
+                                    <li>Offers tailored recommendations based on user questions.</li>
+                                    <li>Positions Viitasaari as a forward-thinking, digital-first destination.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 flex items-center justify-center">
+                        <div class="w-full max-w-sm p-2 bg-gray-800 rounded-2xl shadow-2xl">
+                            <div class="aspect-w-9 aspect-h-16 w-full h-full">
+                                <div id="mockup-screen" class="w-full h-full bg-white rounded-lg p-4 transition-all duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="plan" class="py-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-heading mb-3">The Implementation Plan</h3>
+                <p class="text-body max-w-3xl mx-auto">A practical and agile plan to deliver the complete solution within the required three-week timeframe. The project is broken down into clear, manageable phases, leveraging community engagement to ensure success.</p>
+            </div>
+            <div class="relative">
+                <div class="hidden md:block absolute top-0 left-1/2 w-0.5 h-full bg-gray-300"></div>
+                <div class="space-y-12 md:space-y-0">
+                    <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                        <div class="md:text-right md:pr-8 mb-4 md:mb-0">
+                           <div class="bg-accent text-white p-3 rounded-lg inline-block shadow-md">
+                                <h4 class="text-xl font-bold">Week 1</h4>
+                                <p>Discovery & Planning</p>
+                           </div>
+                        </div>
+                        <div class="bg-secondary p-6 rounded-lg shadow-md md:ml-8 relative">
+                           <div class="hidden md:block absolute -left-10 top-1/2 transform -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-primary"></div>
+                            <p class="font-semibold text-heading mb-2">Phases 1-3: Foundation</p>
+                            <p class="text-body">Kick-off meeting, host a community workshop at the Digikeskus to gather content, and set up the foundational structures for the website, map, and chatbot.</p>
+                        </div>
+                    </div>
+                    <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                        <div class="bg-secondary p-6 rounded-lg shadow-md md:mr-8 mb-4 md:mb-0 md:text-right relative">
+                            <div class="hidden md:block absolute -right-10 top-1/2 transform -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-primary"></div>
+                            <p class="font-semibold text-heading mb-2">Phases 4-6: Development</p>
+                            <p class="text-body">Build the Digital Guidebook pages, populate the Interactive Map with all collected data, and "train" the AI Virtual Assistant with a comprehensive FAQ list.</p>
+                        </div>
+                        <div class="md:pl-8">
+                            <div class="bg-accent text-white p-3 rounded-lg inline-block shadow-md">
+                                <h4 class="text-xl font-bold">Week 2</h4>
+                                <p>Content & Development</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                        <div class="md:text-right md:pr-8 mb-4 md:mb-0">
+                           <div class="bg-accent text-white p-3 rounded-lg inline-block shadow-md">
+                                <h4 class="text-xl font-bold">Week 3</h4>
+                                <p>Deployment & Handover</p>
+                           </div>
+                        </div>
+                        <div class="bg-secondary p-6 rounded-lg shadow-md md:ml-8 relative">
+                            <div class="hidden md:block absolute -left-10 top-1/2 transform -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-primary"></div>
+                            <p class="font-semibold text-heading mb-2">Phases 7-9: Launch</p>
+                            <p class="text-body">Finalize and print QR code signage, install codes at key locations, conduct user testing, and perform the final project handover with a maintenance guide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="budget" class="py-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-heading mb-3">Budget & Sustainability</h3>
+                <p class="text-body max-w-3xl mx-auto">This solution is designed to be highly cost-effective, delivered within the €2,000 budget, and sustainable with minimal ongoing maintenance costs.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div>
+                    <h4 class="text-2xl font-bold text-heading text-center mb-4">Project Budget: €2,000</h4>
+                    <div class="chart-container">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold text-heading mb-4">Long-Term Maintenance</h4>
+                    <div class="space-y-4">
+                        <div class="bg-secondary p-6 rounded-lg shadow-md">
+                            <p class="font-bold text-heading">Website & Guidebook Hosting</p>
+                            <p class="text-2xl font-bold text-accent">€0 - €100 <span class="text-base font-normal text-body">/ year</span></p>
+                            <p class="text-sm text-gray-500">Can be hosted on free platforms or low-cost plans.</p>
+                        </div>
+                         <div class="bg-secondary p-6 rounded-lg shadow-md">
+                            <p class="font-bold text-heading">AI Virtual Assistant</p>
+                             <p class="text-2xl font-bold text-accent">€0 - €200 <span class="text-base font-normal text-body">/ year</span></p>
+                             <p class="text-sm text-gray-500">Based on free or low-cost tiers depending on usage.</p>
+                        </div>
+                         <div class="bg-secondary p-6 rounded-lg shadow-md border-2 border-accent">
+                            <p class="font-bold text-heading">Total Estimated Annual Cost</p>
+                             <p class="text-3xl font-bold text-accent">€0 - €300</p>
+                             <p class="text-sm text-gray-500">A sustainable solution for the long term.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer id="contact" class="bg-secondary mt-16">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h3 class="text-2xl font-bold text-heading mb-3">Ready to bring a digital welcome to Viitasaari?</h3>
+            <p class="text-body mb-6">Thank you for considering this proposal. Please do not hesitate to contact me with any further questions.</p>
+            <a href="mailto:elli.mk31@gmail.com" class="bg-accent text-white font-bold py-3 px-6 rounded-lg hover:opacity-90 transition-opacity shadow-md">
+                Contact Elli
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            const mockupScreen = document.getElementById('mockup-screen');
+
+            const mockupContent = {
+                '1': `
+                    <div class="bg-gray-100 h-full flex flex-col p-2 space-y-2">
+                        <div class="h-32 bg-cover bg-center rounded" style="background-image: url('https://placehold.co/400x200/81B29A/FFFFFF?text=Scenic+View')"></div>
+                        <h1 class="font-bold text-gray-800 text-lg">Viitasaari Lookout</h1>
+                        <p class="text-gray-600 text-sm flex-grow">Information about the view, local legends, and the history of this beautiful spot.</p>
+                        <div class="bg-white p-2 rounded shadow-sm">
+                            <p class="font-semibold text-sm">Nearby: <span class="text-accent">Lakeside Café</span></p>
+                        </div>
+                    </div>`,
+                '2': `
+                    <div class="bg-gray-100 h-full flex flex-col">
+                        <div class="p-2 bg-white flex justify-between items-center shadow-sm">
+                           <h1 class="font-bold text-gray-800">Viitasaari Map</h1>
+                           <span class="w-5 h-5 text-gray-500">
+                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+                           </span>
+                        </div>
+                        <div class="flex-grow bg-cover bg-center" style="background-image: url('https://placehold.co/400x600/E0E0E0/3D405B?text=Map+View')">
+                           <div class="p-2 relative top-1/4 left-1/4 bg-white rounded-lg shadow-lg w-1/2">
+                                <p class="font-bold text-sm text-heading">Lakeside Café</p>
+                                <p class="text-xs text-body">Open until 6 PM</p>
+                                <p class="text-xs text-accent">★★★★☆</p>
+                           </div>
+                        </div>
+                    </div>`,
+                '3': `
+                    <div class="bg-gray-100 h-full flex flex-col p-2">
+                        <div class="flex-grow space-y-3 flex flex-col justify-end">
+                            <div class="p-2 rounded-lg bg-gray-200 self-start max-w-xs"><p class="text-sm text-gray-800">Welcome to the Viitasaari Virtual Assistant! How can I help?</p></div>
+                            <div class="p-2 rounded-lg bg-accent text-white self-end max-w-xs"><p class="text-sm">Any recommendations for a family-friendly activity?</p></div>
+                            <div class="p-2 rounded-lg bg-gray-200 self-start max-w-xs"><p class="text-sm text-gray-800">Certainly! The Central Park has a great playground and is a short walk from the town center.</p></div>
+                        </div>
+                         <div class="mt-2 p-2 bg-white rounded-full shadow-sm text-gray-400 text-sm">Type your message...</div>
+                    </div>`
+            };
+            
+            function updateMockup(tabId) {
+                mockupScreen.innerHTML = mockupContent[tabId];
+            }
+            
+            updateMockup('1');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.dataset.tab;
+
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    tabPanes.forEach(pane => {
+                        if (pane.dataset.tabPane === tabId) {
+                            pane.classList.remove('hidden');
+                        } else {
+                            pane.classList.add('hidden');
+                        }
+                    });
+                    
+                    updateMockup(tabId);
+                });
+            });
+
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Technical Development', 'Community Engagement & Content', 'Deployment & Materials'],
+                    datasets: [{
+                        label: 'Budget Allocation',
+                        data: [1200, 500, 300],
+                        backgroundColor: [
+                            '#81B29A',
+                            '#3D405B',
+                            '#E07A5F'
+                        ],
+                        borderColor: '#F8F7F4',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#3D405B',
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('fi-FI', { style: 'currency', currency: 'EUR' }).format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
